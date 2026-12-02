@@ -169,11 +169,18 @@
     }
     .animate-heartbeat { animation: heartBeat 2s infinite ease-in-out; }
 
-    /* 3D Flip Cards (Stage 8) */
+    /* Smooth 3D Flip Cards (Stage 8) */
     .flip-card {
-      perspective: 1200px;
+      perspective: 1400px;
       height: 184px;
       cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card:hover {
+      transform: translateY(-4px);
+    }
+    .flip-card:active {
+      transform: translateY(-1px) scale(0.985);
     }
     .flip-inner {
       position: relative;
@@ -181,25 +188,12 @@
       height: 100%;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
-      transition: transform 0.78s cubic-bezier(0.34, 1.45, 0.64, 1);
+      transform: rotateY(0deg);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
-    }
-    .flip-card:hover .flip-inner {
-      transform: translateY(-4px) rotateX(3deg) rotateY(-5deg);
     }
     .flip-card.flipped .flip-inner {
       transform: rotateY(180deg);
-    }
-    .flip-card.flipped:hover .flip-inner {
-      transform: translateY(-4px) rotateX(3deg) rotateY(185deg);
-    }
-    .flip-card.is-flipping .flip-inner {
-      animation: cardPhysicalFlip 0.78s cubic-bezier(0.34, 1.45, 0.64, 1);
-    }
-    @keyframes cardPhysicalFlip {
-      0% { transform: translateY(0) scale(1) rotateY(0deg); }
-      45% { transform: translateY(-12px) scale(1.055) rotateZ(-1.5deg) rotateY(90deg); }
-      100% { transform: translateY(0) scale(1) rotateY(180deg); }
     }
     .flip-face {
       position: absolute;
@@ -214,7 +208,7 @@
       padding: 16px;
       text-align: center;
       overflow: hidden;
-      transition: box-shadow 0.45s ease;
+      transition: box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.5s ease;
     }
     /* Specular Glossy Sheen Sweep across Card Face */
     .flip-face::after {
@@ -225,12 +219,12 @@
         115deg,
         transparent 20%,
         rgba(255, 255, 255, 0.04) 38%,
-        rgba(255, 228, 230, 0.24) 50%,
+        rgba(255, 228, 230, 0.22) 50%,
         rgba(255, 255, 255, 0.04) 62%,
         transparent 80%
       );
       transform: translateX(-135%) skewX(-18deg);
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
     .flip-card:hover .flip-face::after,
@@ -244,14 +238,15 @@
         0 14px 28px -6px rgba(0, 0, 0, 0.75),
         0 3px 0 0 rgba(136, 19, 55, 0.65),
         inset 0 1px 1px rgba(255, 228, 230, 0.18);
-      transform: translateZ(2px);
+      transform: translateZ(1px);
     }
     .flip-card:hover .flip-front {
+      border-color: rgba(251, 113, 133, 0.48);
       box-shadow:
-        0 22px 36px -8px rgba(0, 0, 0, 0.85),
+        0 20px 34px -8px rgba(0, 0, 0, 0.85),
         0 0 22px rgba(225, 29, 72, 0.28),
-        0 4px 0 0 rgba(159, 18, 57, 0.8),
-        inset 0 1px 1px rgba(255, 228, 230, 0.28);
+        0 3px 0 0 rgba(159, 18, 57, 0.8),
+        inset 0 1px 1px rgba(255, 228, 230, 0.26);
     }
     .flip-back {
       background: linear-gradient(145deg, #be123c 0%, #881337 65%, #4c0519 100%);
@@ -261,7 +256,7 @@
         0 0 28px rgba(225, 29, 72, 0.45),
         0 3px 0 0 rgba(254, 205, 211, 0.3),
         inset 0 1px 2px rgba(255, 255, 255, 0.32);
-      transform: rotateY(180deg) translateZ(2px);
+      transform: rotateY(180deg) translateZ(1px);
     }
 
     /* Interactive Cake (Stage 9) */
@@ -954,7 +949,7 @@
         </div>
 
         <p class="text-xs text-rose-300/65 mt-5">
-          Gihimo ni nga surprise nga naa kay smile karon. Kung naka-smile ka, mission accomplished na ko. &#128151;
+          Ang purpose ani nga surprise kay malipay ka. Kung nakasmile ka, mission success. &#128151;
         </p>
       </div>
     </section>
@@ -1024,7 +1019,7 @@
        1. DEFAULT APP_CONFIG & STATE
     ========================================================= */
     const APP_CONFIG = {
-      passkey: 'LOVE#1205',
+      passkey: '1205',
       heading: 'Happy Birthday My Honeybee',
       ageMode: 'manual',
       years: 29,
@@ -1517,7 +1512,7 @@
     /* =========================================================
        8. STAGE 8: 6 INTERACTIVE FLIP CARDS
     ========================================================= */
-    function renderReasonsGrid(animatedIdx = -1) {
+    function renderReasonsGrid() {
       const grid = document.getElementById('reasonsGrid');
       grid.innerHTML = '';
 
@@ -1525,8 +1520,9 @@
         const isFlipped = flippedCards.has(idx);
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `flip-card focus:outline-none ${isFlipped ? 'flipped' : ''} ${idx === animatedIdx ? 'is-flipping' : ''}`;
-        btn.onclick = () => toggleFlipCard(idx);
+        btn.dataset.reasonIdx = idx;
+        btn.className = `flip-card focus:outline-none ${isFlipped ? 'flipped' : ''}`;
+        btn.onclick = () => toggleFlipCard(idx, btn);
 
         btn.innerHTML = `
           <div class="flip-inner">
@@ -1548,14 +1544,16 @@
       updateFlippedCounter();
     }
 
-    function toggleFlipCard(idx) {
+    function toggleFlipCard(idx, cardEl) {
       playTone(580 + idx * 40, 0.09);
       if (flippedCards.has(idx)) {
         flippedCards.delete(idx);
+        cardEl?.classList.remove('flipped');
       } else {
         flippedCards.add(idx);
+        cardEl?.classList.add('flipped');
       }
-      renderReasonsGrid(idx);
+      updateFlippedCounter();
     }
 
     function updateFlippedCounter() {
