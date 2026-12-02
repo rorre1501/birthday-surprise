@@ -264,7 +264,7 @@
       transform: rotateY(180deg) translateZ(2px);
     }
 
-    /* Interactive Cake (Stage 9A) */
+    /* Interactive Cake (Stage 9) */
     .candle-flame {
       width: 16px;
       height: 24px;
@@ -287,7 +287,7 @@
       animation: smokeRise 1.6s ease-out infinite;
     }
 
-    /* 3D Envelope Flap (Stage 9B) */
+    /* 3D Envelope Flap (Stage 10) */
     .envelope-container {
       perspective: 1000px;
     }
@@ -323,16 +323,8 @@
       </span>
     </div>
 
-    <!-- Right Floating Controls: Customize & Music Box -->
+    <!-- Right Floating Controls: Music Box -->
     <div class="flex items-center gap-2.5">
-      <button onclick="openCustomizeModal()" title="Customize Surprise Details & Photos"
-        class="h-9 px-3.5 rounded-full crimson-card flex items-center gap-1.5 text-xs font-medium text-rose-200/90 hover:text-white hover:border-rose-400/50 transition-all">
-        <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
-        </svg>
-        <span class="hidden sm:inline">Customize</span>
-      </button>
-
       <button id="musicToggleBtn" onclick="toggleMusic()" title="Toggle Romantic Music Box"
         class="w-9 h-9 rounded-full crimson-card flex items-center justify-center text-rose-200/85 hover:text-white hover:border-rose-400/50 transition-all">
         <svg id="musicIconOff" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -346,10 +338,10 @@
     </div>
   </header>
 
-  <!-- Step Progress Bar (Visible on Stages 3 through 9 after unlocking) -->
+  <!-- Step Progress Bar (Visible on Stages 3 through 10 after unlocking) -->
   <div id="journeyProgressWrap" class="hidden relative z-30 w-full max-w-3xl mx-auto px-3 pt-2 pb-1">
     <div class="crimson-card rounded-2xl px-2.5 py-2 flex items-center justify-between gap-1 overflow-x-auto">
-      <div id="journeyDotsContainer" class="flex items-center justify-between w-full min-w-[310px] gap-1"></div>
+      <div id="journeyDotsContainer" class="flex items-center justify-between w-full min-w-[330px] gap-1"></div>
     </div>
   </div>
 
@@ -779,17 +771,15 @@
       </p>
 
       <button type="button" onclick="goToStage(9)" class="pill-btn px-9 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-rose-50 flex items-center gap-2">
-        <span>MAKE A WISH &amp; YOUR LETTER</span>
+        <span>MAKE A WISH</span>
         <span class="text-rose-300">&#127874;</span>
       </button>
     </section>
 
     <!-- =========================================================
-         STAGE 9: BIRTHDAY CAKE, WAX-SEALED LETTER & GIFT REVEAL
+         STAGE 9: MAKE A WISH INTERACTIVE BIRTHDAY CAKE
     ========================================================= -->
-    <section id="stage-9" class="stage-view w-full flex-col items-center justify-center max-w-2xl space-y-8 pb-6">
-
-      <!-- PART A: MAKE A WISH INTERACTIVE BIRTHDAY CAKE -->
+    <section id="stage-9" class="stage-view w-full flex-col items-center justify-center max-w-xl">
       <div class="crimson-card rounded-[30px] p-6 sm:p-8 w-full text-center">
         <span class="text-[11px] font-bold tracking-[0.26em] uppercase text-rose-300/80">
           MAKE A WISH
@@ -840,9 +830,23 @@
             Ibalik ang siga &#8634;
           </button>
         </div>
-      </div>
 
-      <!-- PART B: INTERACTIVE 3D WAX-SEAL ENVELOPE -->
+        <!-- Link Button to Open Your Letter (Stage 10) -->
+        <div class="mt-7">
+          <button type="button" onclick="goToStage(10)" class="pill-btn px-9 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-rose-50 inline-flex items-center gap-2">
+            <span>YOUR LETTER</span>
+            <span class="text-rose-300">&hearts;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 10: WAX-SEALED LETTER & GIFT REVEAL
+    ========================================================= -->
+    <section id="stage-10" class="stage-view w-full flex-col items-center justify-center max-w-2xl pb-6">
+
+      <!-- WAX-SEAL ENVELOPE -->
       <div id="envelopeSection" class="w-full flex flex-col items-center text-center">
         <h3 class="font-serif-luxury text-2xl sm:text-3xl font-semibold tracking-[0.06em] text-rose-50 text-glow mb-1.5">
           A LETTER, JUST FOR YOU
@@ -881,7 +885,7 @@
         </div>
       </div>
 
-      <!-- PART C: UNSEALED FINAL LOVE LETTER & GIFT REVEAL CARD -->
+      <!-- UNSEALED FINAL LOVE LETTER & GIFT REVEAL CARD -->
       <div id="finalLetterCard" class="hidden w-full crimson-card rounded-[32px] p-6 sm:p-9 relative overflow-hidden text-center">
         <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-rose-500 via-amber-300 to-rose-500"></div>
 
@@ -957,7 +961,7 @@
 
   </main>
 
-  <!-- Bottom Back / Next Navigation Bar (Visible on Stages 3 through 9) -->
+  <!-- Bottom Back / Next Navigation Bar (Visible on Stages 3 through 10) -->
   <nav id="bottomNavControls" class="hidden relative z-30 w-full max-w-3xl mx-auto px-4 pb-5 pt-2">
     <div class="flex items-center justify-between gap-3 border-t border-rose-500/20 pt-3">
       <button id="prevStageBtn" type="button" onclick="prevStage()"
@@ -984,7 +988,7 @@
   </footer>
 
   <!-- =========================================================
-       MODAL 1: PASSKEY HINT PHOTO CARD
+       MODAL: PASSKEY HINT PHOTO CARD
   ========================================================= -->
   <div id="hintModal" onclick="closeHintModal()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-5 opacity-0 pointer-events-none transition-opacity duration-300">
     <div id="hintModalCard" onclick="event.stopPropagation()" class="w-full max-w-[330px] sm:max-w-[360px] crimson-card rounded-3xl overflow-hidden transform scale-95 transition-transform duration-300 relative">
@@ -1007,131 +1011,6 @@
           PASSKEY = 1205
         </p>
       </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL 2: QUICK CUSTOMIZE / EDIT SETTINGS MODAL
-  ========================================================= -->
-  <div id="customizeModal" onclick="closeCustomizeModal()" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
-    <div onclick="event.stopPropagation()" class="w-full max-w-lg max-h-[88vh] overflow-y-auto crimson-card rounded-3xl p-6 text-left relative">
-      <div class="flex items-center justify-between pb-3 mb-4 border-b border-rose-500/20">
-        <div>
-          <h3 class="font-serif-luxury text-xl font-semibold text-rose-50">Customize Birthday Surprise</h3>
-          <p class="text-xs text-rose-300/70">Changes are saved automatically in your browser.</p>
-        </div>
-        <button type="button" onclick="closeCustomizeModal()" class="w-8 h-8 rounded-full bg-white/5 border border-rose-400/25 text-rose-200 flex items-center justify-center hover:bg-rose-600/50">
-          &#10005;
-        </button>
-      </div>
-
-      <form onsubmit="saveCustomizations(event)" class="space-y-4 text-xs sm:text-sm">
-        <!-- Passkey & Heading -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-rose-200/80 font-medium mb-1">4-Digit Passkey</label>
-            <input id="cfgPasskey" type="text" maxlength="4" pattern="\d{4}" required
-              class="w-full px-3 py-2 rounded-xl bg-black/60 border border-rose-500/30 text-rose-50 focus:outline-none focus:border-rose-400" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-rose-200/80 font-medium mb-1">Birthday Heading</label>
-            <input id="cfgHeading" type="text" required
-              class="w-full px-3 py-2 rounded-xl bg-black/60 border border-rose-500/30 text-rose-50 focus:outline-none focus:border-rose-400" />
-          </div>
-        </div>
-
-        <!-- Age Counter Mode -->
-        <div class="p-3.5 rounded-2xl bg-black/40 border border-rose-500/20 space-y-3">
-          <div class="flex items-center justify-between">
-            <label class="text-rose-200/90 font-semibold">Milestone Age Counter</label>
-            <select id="cfgAgeMode" onchange="toggleAgeInputs()"
-              class="px-2.5 py-1 rounded-lg bg-rose-950 border border-rose-500/30 text-rose-100 text-xs">
-              <option value="manual">Manual Numbers</option>
-              <option value="birthdate">Calculate from Birthdate</option>
-            </select>
-          </div>
-
-          <div id="manualAgeInputs" class="grid grid-cols-3 gap-2.5">
-            <div>
-              <label class="block text-[11px] text-rose-300/70 mb-1">Years</label>
-              <input id="cfgYears" type="number" min="0" class="w-full px-3 py-1.5 rounded-lg bg-black/60 border border-rose-500/25 text-rose-50" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-rose-300/70 mb-1">Months</label>
-              <input id="cfgMonths" type="number" min="0" max="11" class="w-full px-3 py-1.5 rounded-lg bg-black/60 border border-rose-500/25 text-rose-50" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-rose-300/70 mb-1">Days</label>
-              <input id="cfgDays" type="number" min="0" max="31" class="w-full px-3 py-1.5 rounded-lg bg-black/60 border border-rose-500/25 text-rose-50" />
-            </div>
-          </div>
-
-          <div id="birthdateInputWrap" class="hidden">
-            <label class="block text-[11px] text-rose-300/70 mb-1">Birthdate</label>
-            <input id="cfgBirthdate" type="date" class="w-full px-3 py-1.5 rounded-lg bg-black/60 border border-rose-500/25 text-rose-50" />
-          </div>
-        </div>
-
-        <!-- Photos (URL or Upload) -->
-        <div class="p-3.5 rounded-2xl bg-black/40 border border-rose-500/20 space-y-2.5">
-          <label class="block text-rose-200/90 font-semibold">Avatar &amp; Memory Photos (URL or File Upload)</label>
-
-          <div class="flex items-center gap-2">
-            <input id="cfgAvatar" type="text" placeholder="Avatar URL or ./images/avatar.jpg"
-              class="flex-1 px-3 py-1.5 rounded-lg bg-black/60 border border-rose-500/25 text-rose-50 text-xs" />
-            <label class="px-2.5 py-1.5 rounded-lg bg-rose-900/70 border border-rose-400/30 text-rose-100 text-xs cursor-pointer hover:bg-rose-800">
-              Upload <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'cfgAvatar')" />
-            </label>
-          </div>
-
-          <div id="cfgMemoriesInputs" class="space-y-2 max-h-48 overflow-y-auto pr-1">
-            <!-- 20 Memory Photo Inputs generated dynamically -->
-          </div>
-        </div>
-
-        <!-- Love Letter & Gift Details -->
-        <div>
-          <label class="block text-rose-200/80 font-medium mb-1">Letter Greeting Title</label>
-          <input id="cfgLetterTitle" type="text"
-            class="w-full px-3 py-2 rounded-xl bg-black/60 border border-rose-500/30 text-rose-50" />
-        </div>
-
-        <div>
-          <label class="block text-rose-200/80 font-medium mb-1">English Love Letter Paragraph</label>
-          <textarea id="cfgLetterEnglish" rows="3"
-            class="w-full px-3 py-2 rounded-xl bg-black/60 border border-rose-500/30 text-rose-50"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-rose-200/80 font-medium mb-1">Cebuano / Bisaya Love Letter Paragraph</label>
-          <textarea id="cfgLetterBisaya" rows="3"
-            class="w-full px-3 py-2 rounded-xl bg-black/60 border border-rose-500/30 text-rose-50"></textarea>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-rose-200/80 font-medium mb-1">Gift Voucher Line 1</label>
-            <input id="cfgGift1" type="text"
-              class="w-full px-3 py-2 rounded-xl bg-black/60 border border-rose-500/30 text-rose-50 text-xs" />
-          </div>
-          <div>
-            <label class="block text-rose-200/80 font-medium mb-1">Gift Voucher Line 2</label>
-            <input id="cfgGift2" type="text"
-              class="w-full px-3 py-2 rounded-xl bg-black/60 border border-rose-500/30 text-rose-50 text-xs" />
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between gap-3 pt-3 border-t border-rose-500/20">
-          <button type="button" onclick="resetToDefaults()"
-            class="px-4 py-2.5 rounded-xl bg-black/60 border border-rose-400/25 text-rose-300 text-xs font-semibold hover:bg-rose-950">
-            Reset Defaults
-          </button>
-          <button type="submit"
-            class="crimson-cta px-6 py-2.5 rounded-xl text-white text-xs font-bold tracking-wider uppercase">
-            Save Changes
-          </button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -1176,7 +1055,8 @@
       { stage: 6, label: "Memories" },
       { stage: 7, label: "Story" },
       { stage: 8, label: "Reasons" },
-      { stage: 9, label: "Wish & Letter" }
+      { stage: 9, label: "Wish" },
+      { stage: 10, label: "Letter" }
     ];
 
     const TRICK_MESSAGES = [
@@ -1187,29 +1067,13 @@
       "Sige na, Yes na ba!"
     ];
 
-    let config = loadSavedConfig();
+    let config = { ...APP_CONFIG, memories: [...APP_CONFIG.memories] };
     let currentStage = 1;
     let enteredPin = '';
     let activeSlide = 0;
     let noDodgeCount = 0;
     let flippedCards = new Set();
     let candlesLit = [true, true, true, true, true];
-
-    function loadSavedConfig() {
-      try {
-        const saved = localStorage.getItem('unified_crimson_bday_v1');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          const merged = { ...APP_CONFIG, ...parsed };
-          if (!Array.isArray(merged.memories) || merged.memories.length < 20) {
-            const existing = Array.isArray(merged.memories) ? merged.memories : [];
-            merged.memories = Array.from({ length: 20 }, (_, i) => existing[i] || `./images/photo${i + 1}.jpg`);
-          }
-          return merged;
-        }
-      } catch (e) {}
-      return { ...APP_CONFIG, memories: [...APP_CONFIG.memories] };
-    }
 
     /* =========================================================
        2. BLANK SVG PLACEHOLDER FOR MISSING LOCAL IMAGES
@@ -1241,7 +1105,7 @@
             <circle cx="26" cy="29" r="8.5"/>
           </g>
           <text x="${cx}" y="${cy + 44}" text-anchor="middle" fill="#ffe4e6" font-family="Plus Jakarta Sans, sans-serif" font-size="${isCompact ? 15 : 20}" font-weight="600">${filepath}</text>
-          ${isCompact ? '' : `<text x="${cx}" y="${cy + 74}" text-anchor="middle" fill="#fda4af" fill-opacity="0.7" font-family="Plus Jakarta Sans, sans-serif" font-size="13" letter-spacing="2">TAP CUSTOMIZE TO UPLOAD</text>`}
+          ${isCompact ? '' : `<text x="${cx}" y="${cy + 74}" text-anchor="middle" fill="#fda4af" fill-opacity="0.7" font-family="Plus Jakarta Sans, sans-serif" font-size="13" letter-spacing="2">ADD PHOTO IN ./images/</text>`}
         </svg>
       `.trim();
 
@@ -1332,7 +1196,7 @@
         currentStage = stageNum;
       }
 
-      // Show progress bar & bottom nav on Stages 3..9
+      // Show progress bar & bottom nav on Stages 3..10
       const showJourneyUI = stageNum >= 3;
       document.getElementById('journeyProgressWrap').classList.toggle('hidden', !showJourneyUI);
       document.getElementById('bottomNavControls').classList.toggle('hidden', !showJourneyUI);
@@ -1340,13 +1204,14 @@
       if (showJourneyUI) {
         renderJourneyDots();
         document.getElementById('prevStageBtn').disabled = stageNum <= 3;
-        document.getElementById('nextStageBtn').disabled = stageNum >= 9;
+        document.getElementById('nextStageBtn').disabled = stageNum >= 10;
 
         const hintEl = document.getElementById('navHintLabel');
         if (stageNum === 4) hintEl.textContent = "Tip: Ayaw na pag No 😜";
         else if (stageNum === 6) hintEl.textContent = "Swipe left or right sa photos!";
         else if (stageNum === 8) hintEl.textContent = "Tap cards para ma-flip!";
-        else if (stageNum === 9) hintEl.textContent = "Blow the candles & open your letter!";
+        else if (stageNum === 9) hintEl.textContent = "Blow the candles & make a wish!";
+        else if (stageNum === 10) hintEl.textContent = "Tap the heart wax seal to open!";
         else hintEl.textContent = "Sige, padayon ta…";
       }
 
@@ -1358,7 +1223,7 @@
     }
 
     function nextStage() {
-      if (currentStage < 9) goToStage(currentStage + 1);
+      if (currentStage < 10) goToStage(currentStage + 1);
     }
 
     function prevStage() {
@@ -1704,7 +1569,7 @@
     }
 
     /* =========================================================
-       9. STAGE 9: INTERACTIVE CAKE, ENVELOPE & GIFT REVEAL
+       9. STAGE 9 & 10: INTERACTIVE CAKE, ENVELOPE & GIFT REVEAL
     ========================================================= */
     function renderCandles() {
       const row = document.getElementById('candlesRow');
@@ -1731,7 +1596,7 @@
 
       const remaining = candlesLit.filter(Boolean).length;
       document.getElementById('candlesLeftLabel').textContent =
-        remaining > 0 ? `${remaining} ka kandila ang gasipa pa` : 'Yey! Happy Birthday 🎉';
+        remaining > 0 ? `${remaining} ka kandila ang gasiga pa` : 'Yey! Happy Birthday 🎉';
 
       if (remaining === 0) {
         document.getElementById('wishBubble').textContent = '✨ Unta matuman tanang wish nimo darling! ✨';
@@ -1806,138 +1671,6 @@
       goToStage(1);
     }
 
-    /* =========================================================
-       10. CUSTOMIZE MODAL HANDLERS
-    ========================================================= */
-    function openCustomizeModal() {
-      document.getElementById('cfgPasskey').value = config.passkey;
-      document.getElementById('cfgHeading').value = config.heading;
-      document.getElementById('cfgAgeMode').value = config.ageMode;
-      document.getElementById('cfgYears').value = config.years;
-      document.getElementById('cfgMonths').value = config.months;
-      document.getElementById('cfgDays').value = config.days;
-      document.getElementById('cfgBirthdate').value = config.birthdate;
-      document.getElementById('cfgAvatar').value = config.avatar;
-
-      const memWrap = document.getElementById('cfgMemoriesInputs');
-      memWrap.innerHTML = '';
-      for (let i = 0; i < 20; i++) {
-        const val = config.memories[i] || `./images/photo${i + 1}.jpg`;
-        const row = document.createElement('div');
-        row.className = 'flex items-center gap-2';
-        row.innerHTML = `
-          <span class="text-[11px] font-bold text-rose-300/75 w-6 text-right">#${i + 1}</span>
-          <input id="cfgPhoto${i + 1}" type="text" value="${escapeHtml(val)}" placeholder="Memory ${i + 1} URL"
-            class="flex-1 px-3 py-1.5 rounded-lg bg-black/60 border border-rose-500/25 text-rose-50 text-xs" />
-          <label class="px-2.5 py-1.5 rounded-lg bg-rose-900/70 border border-rose-400/30 text-rose-100 text-xs cursor-pointer hover:bg-rose-800 shrink-0">
-            Upload <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'cfgPhoto${i + 1}')" />
-          </label>
-        `;
-        memWrap.appendChild(row);
-      }
-
-      document.getElementById('cfgLetterTitle').value = config.letterTitle;
-      document.getElementById('cfgLetterEnglish').value = config.letterEnglish;
-      document.getElementById('cfgLetterBisaya').value = config.letterBisaya;
-      document.getElementById('cfgGift1').value = config.giftLine1;
-      document.getElementById('cfgGift2').value = config.giftLine2;
-
-      toggleAgeInputs();
-      document.getElementById('customizeModal').classList.remove('opacity-0', 'pointer-events-none');
-    }
-
-    function closeCustomizeModal() {
-      document.getElementById('customizeModal').classList.add('opacity-0', 'pointer-events-none');
-    }
-
-    function toggleAgeInputs() {
-      const mode = document.getElementById('cfgAgeMode').value;
-      document.getElementById('manualAgeInputs').classList.toggle('hidden', mode !== 'manual');
-      document.getElementById('birthdateInputWrap').classList.toggle('hidden', mode !== 'birthdate');
-    }
-
-    function handleImageUpload(event, targetInputId) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxDim = 800;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
-          }
-          canvas.width = w;
-          canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          document.getElementById(targetInputId).value = canvas.toDataURL('image/jpeg', 0.82);
-          showToast('Photo uploaded!');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function saveCustomizations(e) {
-      e.preventDefault();
-      const rawPasskey = document.getElementById('cfgPasskey').value.trim();
-      if (!/^\d{4}$/.test(rawPasskey)) {
-        showToast('Passkey must be exactly 4 digits');
-        return;
-      }
-
-      const updatedMemories = [];
-      for (let i = 0; i < 20; i++) {
-        const inputEl = document.getElementById(`cfgPhoto${i + 1}`);
-        updatedMemories.push((inputEl && inputEl.value.trim()) || APP_CONFIG.memories[i]);
-      }
-
-      config = {
-        passkey: rawPasskey,
-        heading: document.getElementById('cfgHeading').value.trim() || APP_CONFIG.heading,
-        ageMode: document.getElementById('cfgAgeMode').value,
-        years: parseInt(document.getElementById('cfgYears').value, 10) || 0,
-        months: parseInt(document.getElementById('cfgMonths').value, 10) || 0,
-        days: document.getElementById('cfgDays').value.trim() || '01',
-        birthdate: document.getElementById('cfgBirthdate').value || APP_CONFIG.birthdate,
-        avatar: document.getElementById('cfgAvatar').value.trim() || APP_CONFIG.avatar,
-        memories: updatedMemories,
-        letterTitle: document.getElementById('cfgLetterTitle').value.trim() || APP_CONFIG.letterTitle,
-        letterEnglish: document.getElementById('cfgLetterEnglish').value.trim() || APP_CONFIG.letterEnglish,
-        letterBisaya: document.getElementById('cfgLetterBisaya').value.trim() || APP_CONFIG.letterBisaya,
-        giftLine1: document.getElementById('cfgGift1').value.trim() || APP_CONFIG.giftLine1,
-        giftLine2: document.getElementById('cfgGift2').value.trim() || APP_CONFIG.giftLine2
-      };
-
-      try {
-        localStorage.setItem('unified_crimson_bday_v1', JSON.stringify(config));
-      } catch (err) {
-        showToast('Updated (browser storage limit reached for large photos)');
-      }
-
-      applyConfigToDOM();
-      closeCustomizeModal();
-      showToast('Surprise updated!');
-    }
-
-    function resetToDefaults() {
-      localStorage.removeItem('unified_crimson_bday_v1');
-      config = { ...APP_CONFIG, memories: [...APP_CONFIG.memories] };
-      activeSlide = 0;
-      applyConfigToDOM();
-      closeCustomizeModal();
-      showToast('Reset to default settings!');
-    }
-
     function showToast(msg) {
       const toast = document.getElementById('toastMsg');
       toast.textContent = msg;
@@ -1949,7 +1682,7 @@
     }
 
     /* =========================================================
-       11. SYNTHESIZED ROMANTIC MUSIC BOX (WEB AUDIO API)
+       10. SYNTHESIZED ROMANTIC MUSIC BOX (WEB AUDIO API)
     ========================================================= */
     let audioCtx = null;
     let musicPlaying = false;
@@ -2026,7 +1759,7 @@
     }
 
     /* =========================================================
-       12. AMBIENT BOKEH PARTICLES & CELEBRATION CONFETTI
+       11. AMBIENT BOKEH PARTICLES & CELEBRATION CONFETTI
     ========================================================= */
     const bgCanvas = document.getElementById('bgCanvas');
     const bgCtx = bgCanvas.getContext('2d');
