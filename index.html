@@ -314,7 +314,7 @@
         &hearts;
       </div>
       <span class="font-serif-italic text-sm sm:text-base text-rose-100/90 tracking-wide">
-        Para nimo lang &bull; Honeybunch
+        Para nimo lang &bull Honeybunch; 
       </span>
     </div>
 
@@ -1003,7 +1003,7 @@
 
       <div class="py-4 px-5 bg-[#0e0204] border-t border-rose-500/20 text-center">
         <p id="hintPasskeyText" class="text-xs sm:text-sm font-semibold tracking-[0.32em] text-rose-100 text-glow">
-          PASSKEY = ????
+          PASSKEY = 1205
         </p>
       </div>
     </div>
@@ -1019,7 +1019,7 @@
        1. DEFAULT APP_CONFIG & STATE
     ========================================================= */
     const APP_CONFIG = {
-      passkey: 'LOVE#1205',
+      passkey: '1205',
       heading: 'Happy Birthday My Honeybee',
       ageMode: 'manual',
       years: 29,
@@ -1126,7 +1126,7 @@
       hintImg.onerror = () => applyBlankTemplate(hintImg, config.avatar, false);
       lockImg.src = config.avatar;
       hintImg.src = config.avatar;
-      // document.getElementById('hintPasskeyText').textContent = `PASSKEY = ${config.passkey}`;
+      document.getElementById('hintPasskeyText').textContent = `PASSKEY = ${config.passkey}`;
 
       // Recipient Heading
       document.getElementById('recipientHeading').innerHTML = `${escapeHtml(config.heading)} <span class="inline-block text-rose-300">&#127872;</span>`;
